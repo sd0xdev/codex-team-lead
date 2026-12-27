@@ -13,9 +13,15 @@
 ## Change and validation
 
 - Changed files and behavior:
-- Effective harness readiness/version:
-- Independent review verdict, original report, and final-edit digest:
-- Verify/precommit command, output, and report:
+- Project workflow: the project's own checks, or sd0x-harness with version and readiness evidence:
+
+| Check | Required by the repo? | Command or reviewer | Result: passed / failed / not run (reason) / none exists | Revision and original output |
+|---|---|---|---|---|
+| Tests | | | | |
+| Independent review | | | | |
+| Other verification | | | | |
+
+- Verification used where no check exists, with observed result:
 - Tests and cases not exercised:
 - CI / deployment / runtime readback (each separately, or not requested/not run):
 

@@ -16,10 +16,14 @@ import time
 import uuid
 
 
-FOREGROUND = re.compile(r'agentctl[^\n]*(?:model-active|tool-running)|Running \d+ shell|^[^\w\n]*\w+[^\n]*…\s*\(', re.M)
+# Busy: an agentctl status line, running shells, or Claude's own spinner or footer.
+FOREGROUND = re.compile(
+    r'agentctl[^\n]*(?:model-active|tool-running)|Running \d+ shell|^[^\w\n]*\w+[^\n]*…\s*\('
+    r'|^[·✢✳✶✻✽*] \S+…[^\S\n]*$|^  (?:[^\n]* · )?esc to interrupt', re.M)
 BACKGROUND = re.compile(r'\d+ shells? (?:still )?running|· \d+ shells?(?: ·|$)', re.M)
 LIVE_IDLE = re.compile(r'agentctl[^\n]*· idle \d+s', re.I)
-IDLE = re.compile(r'agentctl[^\n]*· idle \d+s|(?:Worked|Churned|Crunched|Cogitated)[^\n]*· done ', re.I)
+# Claude ends a turn with a random verb, such as "✻ Baked for 12s · done 9:00 AM".
+FINISHED = re.compile(r'^(?:✻ )?\w+ for \d[^\n]*· done ', re.M)
 PROMPT = re.compile(r'^❯', re.M)
 IDLE_PROMPT = re.compile(r'^❯[^\S\n]*$', re.M)
 CHOICE = re.compile(r'^[^\S\n]*❯[^\S\n]*\d+[.)][^\S\n]+\S', re.M)
@@ -27,8 +31,19 @@ FOOTER = re.compile(r'Enter to (?:select|confirm)|Esc to cancel', re.I)
 QUESTION = re.compile(r'Do you want to (?:proceed|allow)|Allow (?:once|this)|permission (?:required|request)|Enter to (?:select|confirm)|Esc to cancel', re.I)
 
 
+def visible_tail(pane):
+    """Last 22 lines with text. A short conversation sits far above the input box."""
+    return '\n'.join([line for line in pane.splitlines() if line.strip()][-22:])
+
+
+def is_busy(tail):
+    """Text before the latest finished turn is history, even if it looks like a spinner."""
+    finished = [m.end() for m in FINISHED.finditer(tail)]
+    return bool(FOREGROUND.search(tail, finished[-1] if finished else 0))
+
+
 def classify(pane, has_handoff=False):
-    tail = '\n'.join(pane.splitlines()[-22:])
+    tail = visible_tail(pane)
     # A tool awaiting permission can still display "Running 1 shell command".
     # Require current menu chrome, not a historical or quoted question alone.
     choices = list(CHOICE.finditer(tail))
@@ -42,7 +57,7 @@ def classify(pane, has_handoff=False):
         if footer and (not later_prompt or blank_status_prompt) and not FOREGROUND.search(after):
             return 'attention_required'
     prompts = list(PROMPT.finditer(tail))
-    if prompts and IDLE.search(tail) and not FOREGROUND.search(tail):
+    if prompts and (LIVE_IDLE.search(tail) or FINISHED.search(tail)) and not is_busy(tail):
         # Old "done" text is not enough to reinterpret a still-running shell.
         # A current idle status with a background shell is a candidate to inspect,
         # never a claim that reviewers/tests have stopped (it may be a preview).
@@ -137,7 +152,7 @@ def watch(args, emit=None):
                 event = 'process_exited' if args.exit_marker and Path(args.exit_marker).is_file() else 'pane_unavailable'
             else:
                 event = classify(result.stdout, bool(args.handoff and Path(args.handoff).is_file()))
-                working = event is None and bool(FOREGROUND.search('\n'.join(result.stdout.splitlines()[-22:])))
+                working = event is None and is_busy(visible_tail(result.stdout))
         notification = events.observe(event, working)
         if notification:
             notification['elapsed_seconds'] = round(time.monotonic() - started)

@@ -1,13 +1,15 @@
 ---
 name: codex-dev-team
-description: Coordinate one or more Claude Code conversations from a Codex PM conversation to deliver related features or integrate multiple projects. Requires the full sd0x-harness Claude Code plugin in every target project. Use for delegated development, session continuation, product/integration acceptance, and requested archive of its recorded conversations.
+description: Coordinate one or more Claude Code conversations from a Codex PM conversation to deliver related features or integrate multiple projects. Works with plain Claude Code and each project's own checks; sd0x-harness is optional. Use for delegated development, session continuation, product/integration acceptance, and requested archive of its recorded conversations.
 ---
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
 # Codex Dev Team
 
-Codex is the product PM: it owns user scenarios, business rules, scope, priorities, constraints, dependencies and product acceptance. Claude Code owns architecture, implementation, tests and the project's sd0x-harness review/verify loop. This skill runs in Codex; it is not a Claude Code plugin.
+Codex is the product PM: it owns user scenarios, business rules, scope, priorities, constraints, dependencies and product acceptance. Claude Code owns architecture, implementation, tests and the review and verification its project requires. This skill runs in Codex; it is not a Claude Code plugin.
+
+Read this file and every reference that applies to the task in full before acting. Searches, previews and truncated output only help locate the text.
 
 ## Start with a bounded mission
 
@@ -21,17 +23,17 @@ Use [mission.md](assets/templates/mission.md) and [handoff.md](assets/templates/
 
 For UI/UX or visual work, default to Claude as designer; the PM preserves user requirements and hard constraints. Codex leads the visual brief or implements UI only when the user chooses that role; the two choices are separate. An optional design preference question does not block work or expand implementation/deployment permission. Read [visual-design.md](references/visual-design.md) for design resets and optional asset handoff, including immutable revisions and engineering receipt.
 
-Before suggesting a Claude skill, read [claude-skill-guide.md](references/claude-skill-guide.md) and verify availability in the target conversation. The actual project harness owns technical gate selection. There is no private companion-skill dependency.
+Before suggesting a Claude skill, read [claude-skill-guide.md](references/claude-skill-guide.md) and verify availability in the target conversation. The project's own workflow owns technical gate selection. There is no private companion-skill dependency.
 
-## Required: sd0x-harness
+## Project checks
 
-Before **each target project's** development loop, read [harness.md](references/harness.md). Require the full [sd0x-harness](https://github.com/sd0xdev/sd0x-harness) Claude Code plugin (`sd0x-dev-flow@sd0xdev-marketplace`) plus complete project setup and effective rules, hooks, and runners.
+Before **each target project's** development work, read [project-checks.md](references/project-checks.md). The default is plain Claude Code with the project's own instructions, tests, review and verification. No plugin is needed: do not check for one, ask about one or install one. Report every required check as it actually went; failed, not run and nonexistent are not passes.
 
-Missing readiness permits a **setup-only** run, never product implementation. After installation/setup writes, end that Claude process, start a new one, and verify the settings loaded. If readiness cannot be established, report `setup blocked` with evidence and the specific missing action. Do not substitute skills-only installation, ordinary tests, or another harness. No private companion skill is required: the procedure is bundled here.
+sd0x-harness is optional. Read [harness.md](references/harness.md) only for a repo where the user chose it or the repo requires it. There, product work waits until it is ready, and a gap is reported as `setup blocked` instead of being downgraded. Suggest it at most once per task, only for unusually complex work with a concrete benefit, and install nothing without explicit agreement.
 
 ## Dispatch and supervise
 
-Read [orchestration.md](references/orchestration.md) before launching, dispatching, monitoring, or resuming. Use the included helpers with explicit repo, permission mode, run directory, socket, and recorded session identity. Select the model via this run’s explicit override, a configured quota rule, or stage mapping, in that order. With no applicable policy, launch requires a model and resume inherits the prior choice. Model changes use a safe stopped-process resume boundary and fresh actual-model readback.
+Read [orchestration.md](references/orchestration.md) before launching, dispatching, monitoring, or resuming. Before opening, dispatching to or recovering a conversation, [confirm its owner, identity and current entry point](references/session-continuity.md#confirm-the-conversation); a display name proves neither, and a different name alone is no reason to reopen or resend. Use the included helpers with explicit repo, permission mode, run directory, socket, and recorded session identity. Select the model via this run’s explicit override, a configured quota rule, or stage mapping, in that order. With no applicable policy, launch requires a model and resume inherits the prior choice. Model changes use a safe stopped-process resume boundary and fresh actual-model readback.
 
 Remote Control is the normal interactive workflow. Launch without sending the mission; inspect the current session's RC state, model, and empty idle prompt, then dispatch once. Share the current session URL before sending the mission. A stored URL is not proof of current connectivity or that the user has opened it. If the user chooses a non-RC run, record that choice with `--no-rc-reason`; do not silently fall back when RC fails.
 
@@ -43,12 +45,12 @@ Keep research, design, development and acceptance within their authorized stages
 
 ## Accept the result
 
-Require a fresh handoff, final response, stopped editing and finished background work. Accept through the agreed product entry point: record preconditions, actions, expected and observed results at the delivered version. Reference original harness review/verify evidence for technical readiness; missing evidence returns to the original owner. Follow applicable repo rules without inventing another PM review loop. A hook exiting zero is not a passing review, and a Claude-side pass is not a parent-runtime pass.
+Require a fresh handoff, final response, stopped editing and finished background work. Accept through the agreed product entry point: record preconditions, actions, expected and observed results at the delivered version. Reference the original results of the required project checks for technical readiness; a missing, failed or skipped one returns to the original owner, or to the user if only they can unblock it. Follow applicable repo rules without inventing another PM review loop. A hook exiting zero is not a passing review, and a Claude-side pass is not a parent-runtime pass.
 
-For shared cross-team work, apply the [PM final integration acceptance](references/team-coordination.md#pm-final-integration-acceptance) conditions: have the responsible Claude owners reconcile data ownership and write/query/event paths with code, use their final-revision contract/document review evidence, and require the integration owner’s record of the exact tested component combination. Include dirty content fingerprints and deployed versions when applicable. On contract changes, retain historical results, mark affected evidence for revalidation, and notify affected owners only at existing safe dispatch points. Before resuming after context loss, reconcile the external ledger with original run/evidence records. Per-project green checks do not close cross-project acceptance. Report local checks, harness review/verify, CI, deployment, runtime readback, and acceptance separately; only require deployment when it belongs to the user's scope.
+For shared cross-team work, apply the [PM final integration acceptance](references/team-coordination.md#pm-final-integration-acceptance) conditions: have the responsible Claude owners reconcile data ownership and write/query/event paths with code, use their final-revision contract/document review evidence, and require the integration owner’s record of the exact tested component combination. Include dirty content fingerprints and deployed versions when applicable. On contract changes, retain historical results, mark affected evidence for revalidation, and notify affected owners only at existing safe dispatch points. Before resuming after context loss, reconcile the external ledger with original run/evidence records. Per-project green checks do not close cross-project acceptance. Report local checks, review, verification, CI, deployment, runtime readback, and acceptance separately; only require deployment when it belongs to the user's scope.
 
 Send a bounded revision mission when acceptance fails. Do not rewrite evidence, invent successful gates, escalate permissions, or broaden scope to force completion. Preserve active sessions unless stopping them is requested or necessary to prevent an actual unauthorized action.
 
 ## Retain or archive the conversation
 
-Keep a completed idle RC conversation available for the user by default, with its recorded name and current URL. Closing a process is not remote archive. When the user requests archiving, follow [remote-archive.md](references/remote-archive.md); verify the same remote target and preserve history. This maintenance path does not launch development or rerun harness setup.
+Keep a completed idle RC conversation available for the user by default, with its recorded name and current URL. Closing a process is not remote archive. When the user requests archiving, follow [remote-archive.md](references/remote-archive.md); verify the same remote target and preserve history. This maintenance path does not launch development or any setup.

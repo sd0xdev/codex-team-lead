@@ -3,6 +3,18 @@
 
 Use for sessions already recorded as yours, whether [the runner](orchestration.md) or a person started them. Work from the exact session UUID on the session's host, as the same OS user with the same Claude configuration. Recording a session you do not manage does not make it yours to operate.
 
+## Confirm the conversation
+
+Before opening a conversation, dispatching or recovering, look for one already recorded for the task. Match:
+
+- the task, its owner and responsible PM;
+- the host, OS user and checkout path;
+- the session UUID.
+
+For a live session, also read its entry point now rather than from an old record: the terminal pane if it has one, and the RC URL if RC is enabled. An exited session has neither: confirm that its process is gone, then [continue it](#continue-a-session). In interactive mode, read the new entry point before sending. In print mode, check the identity, authorization, settings and mission before `resume`, because starting the run submits the mission; do not dispatch it separately.
+
+Also read the displayed name, but treat it as a label: names can change or repeat, so a matching name proves nothing. The runner also gives each resume a new name. If only the name differs, record the current name and continue in that conversation. The name is no reason to restart it, open another or resend the mission. If the UUID, checkout or owner differs or cannot be confirmed, do not send.
+
 ## Spend PM turns only on changes
 
 - Check related sessions together by UUID instead of opening each one. If a reading and the handoff are unchanged, stop there: do not reread the transcript, the pane or old evidence.
@@ -36,7 +48,7 @@ The probe is optional and read-only. It makes one `claude agents --json --all` q
 
 ## Continue a session
 
-- **Started by the runner:** use its [resume](orchestration.md#continue-the-recorded-conversation), which carries over the recorded settings.
+- **Started by the runner:** use its [resume](orchestration.md#continue-the-recorded-conversation), which carries over most recorded settings. Pass `--no-rc-reason` again if the user chose non-RC execution, and any `--setenv` values that are still needed.
 - **Still open and idle:** send the bounded revision in that conversation after confirming it is yours, the prompt is empty and no background work remains.
 - **Started natively and now exited:** first verify that no process still holds the UUID. In its original checkout, start it again in an owned terminal with the recorded choices:
 
@@ -46,7 +58,7 @@ claude --resume '<uuid>' --model '<recorded-model>' --permission-mode '<recorded
 
 Repeat every launch limit that was recorded, such as `--tools`, `--disallowedTools`, `--strict-mcp-config`, `--mcp-config`, `--add-dir` and `--settings`: Claude Code [does not restore these flags](https://code.claude.com/docs/en/sessions#flags-to-pass-again-when-you-resume). Omit `--remote-control` only if the user chose that. If a recorded limit is unknown, find it before resuming rather than starting with wider access. Then read back the identity, model, permission mode, RC and empty prompt, and send the mission once. Never select a session with `--continue`, a name or a guess.
 
-If the send result is unknown, look for the mission in that conversation and for its effects in the checkout. Resend only when evidence shows that it never arrived.
+A missing dispatch record does not mean that nothing was sent, and the runner can refuse a second `dispatch` only while that record exists. If the send result is unknown, look for the mission in that conversation and for its effects in the checkout. Resend only when evidence shows that it never arrived.
 
 ## Keep resumable work in a durable place
 
@@ -59,5 +71,6 @@ After reopening the machine, the app or a PM conversation, establish these facts
 1. **Host and processes:** the recorded host and OS user, and whether the session, its terminal and any background work are still running.
 2. **Checkout:** the recorded path still exists, with its branch, HEAD, and staged, unstaged and untracked content.
 3. **Last dispatch and actual writes:** what was sent, whether it arrived, and what changed since. Compare the send record, conversation, handoff and Git state.
+4. **Working choices:** the recorded project checks for each repo, and any harness suggestion already made. Do not reopen them.
 
-If they agree, continue the same session from the next unfinished step. If the terminal is gone but the process still runs, find what holds the session before starting another. If a checkout, receipt or session is missing, investigate and report the gap. Do not recreate it, start a replacement or resend the mission to fill the hole.
+If they agree, continue the same session from the next unfinished step. If the terminal is gone but the process still runs, find what holds the session before starting another. If a checkout, receipt or session is missing, look for evidence of the same task at the same recorded path: Git history and reflog, files actually written, and the handoff. Another copy or a similarly named session does not count. Report any remaining gap. Do not recreate it or resend the mission to fill the hole. Start a replacement conversation only when the user agrees or the original is confirmed gone, and give it only the unfinished work.

@@ -13,7 +13,7 @@ Configure once, then let the PM classify each bounded mission and pass `--stage`
 | `development` | Implement or fix code, including adding/modifying tests in the same mission. |
 | `test-writing` | Add or modify tests without implementation work. |
 
-For mixed implementation and tests, use `development`. Running tests alone is `acceptance`, not `test-writing`. An acceptance phase in the same session does not create an independent reviewer; keep the project's separate harness review requirements and PM acceptance checks.
+For mixed implementation and tests, use `development`. Running tests alone is `acceptance`, not `test-writing`. An acceptance phase in the same session does not create an independent reviewer; keep any separate review the project requires and the PM acceptance checks.
 
 ## Configure once
 
@@ -108,4 +108,4 @@ All three runs use the original recorded Claude session ID, with the policy sele
 
 `test_model_policy.py` uses custom IDs and a fake Claude executable that serves only help/version. Its same-session fixture checks `custom-thinker-r1 → custom-coder-d2 → custom-review-a4`, inherited effort/RC/permissions, exact `--resume` identity, and fresh dispatch attestation rejecting a wrong model. Additional tests cover priority, both strategies, all stages, unknown/stale data, shared exhaustion, no configuration, old metadata, policy changes, and live/prepared guards.
 
-These are offline runner regressions, not real Claude sessions, independent harness review, quota-account integration, or multi-service E2E. Actual model availability, switching support in the installed CLI, RC connection, and paid execution require runtime readback in the user's environment.
+These are offline runner regressions, not real Claude sessions, independent review, quota-account integration, or multi-service E2E. Actual model availability, switching support in the installed CLI, RC connection, and paid execution require runtime readback in the user's environment.

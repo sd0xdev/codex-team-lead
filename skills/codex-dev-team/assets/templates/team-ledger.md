@@ -22,14 +22,15 @@ Use only for shared data/contracts/service dependencies; reuse equivalent record
 
 For each current run (snapshot for recovery; verify against original metadata before dispatch):
 
-- Dev / waiting method and next check:
+- Dev / current display name (label only) / waiting method and next check:
 - Shared checkout only: execution host / physical worktree root / agreed checkout coordinator / active or queued write scope (including Git operations):
 - On transfer: outgoing release and incoming acknowledgment / dirty-index and background-writer evidence / final check time (link the handoff):
 - Main Claude conversation identity / last delivered mission / queued unsent revision / sends with unknown outcome / PM handover state:
 - Host / run directory, or native session record / predecessor run if resumed:
 - Claude session ID / owned tmux socket / pane:
 - Observed process and RC state, or user's recorded non-RC choice / observed at:
-- Effective readiness status / plugin version + scope / original evidence / checked at:
+- Project checks: the project's own / sd0x-harness (chosen by the user or required by the repo; readiness, version + scope) / original evidence / checked at:
+- Harness suggestion, if one was made: outcome (do not repeat):
 - User-selected model + optional effort / actual observed model / permission mode and other launch limits:
 - Existing authorization reference and scope (including external actions); no implied expansion:
 
@@ -46,5 +47,5 @@ Keep old outcomes intact; mark their applicability to the new target separately.
 - Verified current owners / identity and version discrepancies:
 - Current vs historical evidence pointers / open revalidation:
 - Pending deliveries and exact next action per owner:
-- Repo/setup changes requiring renewed readiness readback:
+- Repo/setup changes requiring renewed checks or, where a harness is in use, readiness readback:
 - Missing information or blocked decisions / responsible owner:
