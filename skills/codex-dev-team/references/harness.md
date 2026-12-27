@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-# Mandatory sd0x-harness readiness
+# Optional sd0x-harness workflow
 
-Upstream: https://github.com/sd0xdev/sd0x-harness. The required plugin ID is `sd0x-dev-flow@sd0xdev-marketplace`. Read its installed version's instructions and the current `claude plugin … --help` before selecting commands. This integration depends on the **full Claude Code plugin**, not the Codex skills-only distribution.
+Use this file only for a repo where the user chose sd0x-harness or the repo requires it. Otherwise follow the [default project checks](project-checks.md#default-workflow).
+
+Upstream: https://github.com/sd0xdev/sd0x-harness. The plugin ID is `sd0x-dev-flow@sd0xdev-marketplace`. Read its installed version's instructions and the current `claude plugin … --help` before selecting commands. This workflow needs the **full Claude Code plugin**, not the Codex skills-only distribution.
 
 ## Read back each target project
 
@@ -13,22 +15,22 @@ Record: repo/HEAD; plugin ID/version/effective scope/path; setup commands and re
 
 ## Install or repair before development
 
-Use a setup-only mission. Prefer project/local scope; changing a user-wide installation requires that scope to be authorized. Preserve project customizations and overrides.
+Installing or changing settings needs the user's explicit agreement for this repo; a repo requirement is a reason to ask, not permission. Use a setup-only mission. Prefer project/local scope; changing a user-wide installation requires that scope to be authorized. Preserve project customizations and overrides.
 
 Typical shell commands, after checking local help:
 
 ```bash
-claude plugin marketplace add sd0xdev/sd0x-harness
+claude plugin marketplace add sd0xdev/sd0x-harness --scope project
 claude plugin install sd0x-dev-flow@sd0xdev-marketplace --scope project
 ```
 
-Start a new Claude process after plugin installation. Inside Claude Code, run the full `/project-setup` (or its namespaced equivalent shown by the installed plugin). Slash commands belong inside Claude, not the shell. `--lite`, `--no-rules`, and `--no-hooks` do not meet this skill's requirements. Fill missing rules/hooks/runners using that version's official commands.
+Start a new Claude process after plugin installation. Inside Claude Code, run the full `/project-setup` (or its namespaced equivalent shown by the installed plugin). Slash commands belong inside Claude, not the shell. `--lite`, `--no-rules`, and `--no-hooks` leave this workflow incomplete. Fill missing rules/hooks/runners using that version's official commands.
 
 After **all** setup changes, end the setup run and start another process to read back loaded rules/hooks and effective settings. Resuming a recorded session in a new process is valid; sending keys into the old process is not a restart. Only then dispatch product work.
 
 For existing setups, follow the installed plugin's upgrade procedure and preserve overrides; do not rerun a destructive fresh initialization or assume an `--update` flag exists. Recheck after actual drift. An unchanged continuation does not need repeated upgrades.
 
-Existing task authorization remains valid. Ask only for a missing decision or permission; do not fabricate approval or bypass an actual tool refusal. If install/auth/setup/reviewer readiness fails, retain evidence and report `setup blocked`. Never proceed without the harness or call ordinary tests a substitute.
+Existing authorization remains valid. Ask only for a missing decision or permission; do not fabricate approval or bypass an actual tool refusal. If install, auth or setup fails, or neither the reviewer nor a fallback allowed by the installed version is available, retain evidence and report `setup blocked`. While the harness remains chosen or required, do not start product work without it or call ordinary tests a substitute. Read-only work and other repos can continue.
 
 ## Development gates
 

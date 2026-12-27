@@ -25,8 +25,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s skills/codex-dev-team/scripts -p 'test_*.py'
+      - run: python tools/sync_legacy_skill.py --check
+      - run: python -m unittest discover -s skills/codex-team-lead/scripts -p 'test_*.py'
       - run: python -m unittest discover -s tests -p 'test_*.py'
-      - run: python install.py --target "$RUNNER_TEMP/dev-team-install/skills" --dry-run
-      - run: python install.py --target "$RUNNER_TEMP/dev-team-install/skills"
-      - run: python install.py --target "$RUNNER_TEMP/dev-team-install/skills"
+      - run: python install.py --target "$RUNNER_TEMP/current/skills" --dry-run
+      - run: python install.py --target "$RUNNER_TEMP/current/skills"
+      - run: python install.py --target "$RUNNER_TEMP/current/skills"
+      - run: python install.py --target "$RUNNER_TEMP/legacy/skills" --name codex-dev-team
+      - run: python install.py --target "$RUNNER_TEMP/legacy/skills"
+      # The old name must work on its own, away from this checkout.
+      - run: python -m unittest discover -s "$RUNNER_TEMP/legacy/skills/codex-dev-team/scripts" -p 'test_*.py'

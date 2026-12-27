@@ -12,7 +12,7 @@ Store outside product repos. One actual tested input combination per record; pre
 
 ## Exact inputs
 
-| Team / repo | Full commit | Clean or dirty content fingerprint + retained snapshot/patch reference | Deployed image digest / version and source mapping (if applicable) | Original handoff / final-edit review + verify evidence |
+| Team / repo | Full commit | Clean or dirty content fingerprint + retained snapshot/patch reference | Deployed image digest / version and source mapping (if applicable) | Original handoff / results of required checks after final edits |
 |---|---|---|---|---|
 | | | | | |
 

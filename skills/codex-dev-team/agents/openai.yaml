@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
 interface:
-  display_name: "Codex Dev Team"
-  short_description: "Coordinate Claude teams with sd0x-harness"
+  display_name: "Codex Team Lead (codex-dev-team)"
+  short_description: "Coordinate Claude Code development teams"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 # Run and resume a Claude conversation
 
-Requires macOS or Linux, Python 3.9+, Git, tmux, and an authenticated Claude Code CLI. Check `claude --help` for the requested model, permission mode, RC, and effort support. Models are account-dependent; use full model IDs selected by the user or their optional local policy. The helper reads supported permission-mode choices from the installed CLI’s help on every launch/resume and records them. Unsupported choices or unrecognized help fail before creating a run; do not substitute another mode automatically. Effort is optional and otherwise follows CLI behavior. The full sd0x-harness setup is required for product development; setup-only runs may precede it.
+Requires macOS or Linux, Python 3.9+, Git, tmux, and an authenticated Claude Code CLI. Check `claude --help` for the requested model, permission mode, RC, and effort support. Models are account-dependent; use full model IDs selected by the user or their optional local policy. The helper reads supported permission-mode choices from the installed CLI’s help on every launch/resume and records them. Unsupported choices or unrecognized help fail before creating a run; do not substitute another mode automatically. Effort is optional and otherwise follows CLI behavior. No plugin is needed. Product development follows each repo's [project checks](project-checks.md).
 
 Use absolute paths. Examples below contain placeholders; resolve them before execution. `H` points into this installed skill, not a product repo.
 
@@ -21,7 +21,7 @@ Use a durable `--runs-root` for work that may be resumed; a temporary directory 
 
 ## Interactive readback before dispatch
 
-Launch creates an interactive RC conversation without submitting the mission. Inspect only its recorded pane using `env -u TMUX -u TMUX_TMPDIR tmux -S '<socket>' capture-pane -p -t '<pane-id>'`. Resolve startup trust/permission prompts within existing authorization. In that conversation, read the current RC panel and model settings. Verify the session identity, active RC connection, actual full model ID, and an empty idle prompt. Share the verified current URL with the user before dispatch; distinguish local RC connection from separately verified remote-page access. Close menus before dispatch. Do not clear a user draft or submit a prompt suggestion.
+Launch creates an interactive RC conversation without submitting the mission. Inspect only its recorded pane using `env -u TMUX -u TMUX_TMPDIR tmux -S '<socket>' capture-pane -p -t '<pane-id>'`. Resolve startup trust/permission prompts within existing authorization. In that conversation, read the current RC panel and model settings. Verify the [conversation and its owner](session-continuity.md#confirm-the-conversation), active RC connection, actual full model ID, and an empty idle prompt. Share the verified current URL with the user before dispatch; distinguish local RC connection from separately verified remote-page access. Close menus before dispatch. Do not clear a user draft or submit a prompt suggestion.
 
 ```bash
 python3 "$H" dispatch '<run-dir>' \
@@ -43,7 +43,7 @@ python3 '<skill-dir>/scripts/claude_wait.py' \
 
 The watcher is read-only and never sends keys. Its local polling does not call a model; the host's tool handling and Claude's work still consume resources. Use the host's supported background handle and bounded waits, rather than blocking communication for the full timeout.
 
-`attention_required` prompts a bounded inspection. `stopped_*` events carry deduplicated stop IDs but do not prove completion; verify background reviewers/tests, a fresh handoff, final response, and stopped editing. `timeout` (exit 124) means the observation window ended. Reuse the state file for the same run. `pane_unavailable`, `monitor_error`, and `process_exited` require checking the actual run; do not restart automatically. Detection is heuristic and recognizes the harness status line and some native Claude terminal states. Unknown UI formats may time out; inspect once rather than assuming a crash.
+`attention_required` prompts a bounded inspection. `stopped_*` events carry deduplicated stop IDs but do not prove completion; verify background reviewers/tests, a fresh handoff, final response, and stopped editing. `timeout` (exit 124) means the observation window ended. Reuse the state file for the same run. `pane_unavailable`, `monitor_error`, and `process_exited` require checking the actual run; do not restart automatically. Detection is heuristic. It recognizes Claude Code's own spinner, end-of-turn line and menus without any plugin, plus an `agentctl` status line if one is present. If turn durations are turned off or the layout is unfamiliar, it may time out; inspect once rather than assuming a crash.
 
 ## Continue the recorded conversation
 
@@ -61,7 +61,7 @@ Without an applicable model rule or explicit override, the helper inherits the r
 
 When the user chooses non-RC execution, add `--no-rc-reason '<recorded user choice>'` to each launch/resume. This sends the mission in print mode and records stream JSON plus an exit marker. It is not a fallback for failed RC. `exited_ok` means the process completed normally, not that acceptance passed. Interactive processes can remain alive for RC after finishing their work.
 
-Never put secrets in missions, argv, or `--setenv`; its values are saved in `run.sh`. `--path-prepend` affects only this run. The helper refuses `bypassPermissions` and reserved environment overrides. Retain project-native authorization gates. Stop only the owned session when justified; closing a local process does not archive the remote conversation.
+Never put secrets in missions, argv, or `--setenv`; its values are saved in `run.sh`. `--path-prepend` changes only the environment of the launched process, and later resumes inherit it unless given a new list. The helper refuses `bypassPermissions` and reserved environment overrides. Retain project-native authorization gates. Stop only the owned session when justified; closing a local process does not archive the remote conversation.
 
 ## Completion and requested archive
 

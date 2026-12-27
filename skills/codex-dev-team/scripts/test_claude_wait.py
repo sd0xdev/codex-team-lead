@@ -10,6 +10,53 @@ from unittest.mock import patch
 from claude_wait import Events, classify, watch
 
 
+BORDER = '─' * 40
+
+
+def native(*transcript, footer='? for shortcuts', prompt='', gap=30):
+    """Claude's own screen without any plugin: text at the top, input box at the bottom."""
+    return '\n'.join([*transcript, *[''] * gap, BORDER, f'❯ {prompt}', BORDER, f'  ⏸ manual mode on · {footer}'])
+
+
+class NativeScreenTests(unittest.TestCase):
+    """Shapes captured from Claude Code 2.1.355 with no plugins or status line."""
+
+    def test_finished_turn_stops_whatever_the_verb_or_gap(self):
+        for verb in ('Worked', 'Baked', 'Sautéed', 'Cogitated'):
+            for gap in (0, 30):
+                with self.subTest(verb=verb, gap=gap):
+                    pane = native('❯ mission', '⏺ Finished.', f'✻ {verb} for 1m 4s · done 2:16 PM', gap=gap)
+                    self.assertEqual(classify(pane, True), 'stopped_with_handoff')
+
+    def test_new_turn_after_an_old_finish_is_busy(self):
+        old = ('✻ Worked for 40s · done 2:16 PM', '❯ revision')
+        for name, pane in {
+            'early spinner': native(*old, '✳ Befuddling…'),
+            'timed spinner': native(*old, '✢ Spelunking… (35s)'),
+            'footer only': native(*old, footer='esc to interrupt'),
+        }.items():
+            with self.subTest(name):
+                self.assertIsNone(classify(pane, True))
+
+    def test_draft_after_finish_needs_inspection(self):
+        self.assertEqual(classify(native('✻ Brewed for 9s · done 2:16 PM', prompt='draft'), True), 'attention_required')
+
+    def test_screen_without_a_finished_turn_is_unknown(self):
+        self.assertIsNone(classify(native('Claude Code v2.1.355'), True))
+
+    def test_reply_that_mentions_a_finish_is_not_one(self):
+        for reply in ('⏺ The log says it Worked for 3s · done yesterday.', '⏺ Retried for 3s · done yesterday.',
+                      '  Retried for 3s · done yesterday.'):
+            with self.subTest(reply):
+                self.assertIsNone(classify(native(reply), True))
+
+    def test_reply_that_looks_like_a_spinner_does_not_hide_the_finish(self):
+        for reply in ('* Loading…', '⏺ Loading… (3 files)'):
+            with self.subTest(reply):
+                pane = native(reply, '✻ Worked for 12s · done 9:00 AM')
+                self.assertEqual(classify(pane, True), 'stopped_with_handoff')
+
+
 class ClassifyTests(unittest.TestCase):
     def test_live_permission_overrides_tool_busy(self):
         for busy in ('Running 1 shell command…',

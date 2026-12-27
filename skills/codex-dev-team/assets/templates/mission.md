@@ -15,13 +15,15 @@
 - Authorized external actions (commit/push/deploy only if applicable):
 - Chosen model/effort, supported permission mode and other launch limits:
 
-## Harness and execution
+## Project checks and execution
 
 - Mode: setup-only or scoped task. Authorized stage/deliverable: research / design / prototype / implementation / acceptance (select only what is authorized).
-- Effective sd0x-harness version/scope and readiness evidence:
-- Read this project's loaded rules and applicable installed contracts.
-- Product work requires ready harness; do not change product code during setup-only work.
-- Deliver only the authorized stage. For implementation work, choose architecture, code and tests within the agreed product constraints; research/design does not authorize implementation. Complete applicable project gates after final relevant edits and before any delivery action that those gates govern. Perform only authorized delivery, then stop editing and hand off. The PM does not prescribe algorithms or additional review rounds.
+- Before editing, read this repo's instructions and the rules that apply to this change in full.
+- Checks this repo requires, and its existing test/lint/build commands:
+- Workflow: the project's own checks (default) / sd0x-harness, chosen by the user or required by the repo:
+- sd0x-harness only: version/scope and readiness evidence. Product work waits until it is ready; do not change product code during setup-only work.
+- Harness suggestion, only if one was made: outcome. Do not raise it again.
+- Deliver only the authorized stage. For implementation work, choose architecture, code and tests within the agreed product constraints; research/design does not authorize implementation. Complete the required checks after final relevant edits and before any delivery action that they govern. Report each as passed, failed, not run (with the reason) or nonexistent; only a check that ran and succeeded is a pass. Where none exists, verify the change another workable way. Perform only authorized delivery, then stop editing and hand off. The PM does not prescribe algorithms or additional review rounds.
 - For a technical blocker, try it first, then report the exact step, attempts, result and limit.
 - Report contract changes to the PM before downstream integration. Preserve other owners' files.
 
@@ -29,7 +31,7 @@
 
 - Required behavior/contract/integration checks:
 - Unique handoff path outside product repos:
-- Exact component revision, changed paths, original gate evidence, blockers, and downstream inputs:
+- Exact component revision, changed paths, original check results, blockers, and downstream inputs:
 
 ## Shared-team work only (omit for a small single-repo task)
 

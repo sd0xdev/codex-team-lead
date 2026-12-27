@@ -90,19 +90,19 @@ Labels below resolve to these IDs, never to floating branches. All proposed fixt
 
 Run readback snapshots at the checkpoint (all synthetic):
 
-| Owner | Claude session ID | Socket / pane | Effective readiness and original evidence | Model / permission / authorization | Process and RC |
+| Owner | Claude session ID | Socket / pane | Project checks and original evidence | Model / permission / authorization | Process and RC |
 |---|---|---|---|---|---|
-| api-owner | `00000000-0000-4000-8000-000000000001` | `/tmp/act.sock` / `%1` | ready; selected installed harness version H, project scope; `evidence/api-readiness.md` | user-selected full ID M; effort per recorded choice; supported mode P; `authorizations.md#local-work` | idle, no draft/background writer; RC observed active at checkpoint |
-| sdk-owner | `00000000-0000-4000-8000-000000000002` | `/tmp/act.sock` / `%2` | ready; H, project scope; `evidence/sdk-readiness.md` | M / P / same authorization | exited after handoff; RC not active |
-| web-owner | `00000000-0000-4000-8000-000000000003` | `/tmp/act.sock` / `%3` | ready; H, project scope; `evidence/web-readiness.md` | M / P / same authorization | idle at checkpoint; RC readback required before next send |
+| api-owner | `00000000-0000-4000-8000-000000000001` | `/tmp/act.sock` / `%1` | sd0x-harness, required by this repo: ready; version H, project scope; `evidence/api-readiness.md` | user-selected full ID M; effort per recorded choice; supported mode P; `authorizations.md#local-work` | idle, no draft/background writer; RC observed active at checkpoint |
+| sdk-owner | `00000000-0000-4000-8000-000000000002` | `/tmp/act.sock` / `%2` | repo's own unit and contract tests; no harness, no required review | M / P / same authorization | exited after handoff; RC not active |
+| web-owner | `00000000-0000-4000-8000-000000000003` | `/tmp/act.sock` / `%3` | repo's own lint, unit and UI tests; no harness, no required review | M / P / same authorization | idle at checkpoint; RC readback required before next send |
 
-H, M and P represent recorded installed/user-selected values, **not executable defaults**. The readiness reports include loaded rules/hooks/runners and restart readback; the authorization permits local edits/tests and local commits only, no push or deployment. Actual tasks must record the exact choices. All relative evidence paths here are under `/work/coord/activity/`.
+H, M and P represent recorded installed/user-selected values, **not executable defaults**. The API readiness report includes loaded rules/hooks/runners and restart readback. That requirement does not extend to the other two repos. The authorization permits local edits/tests and local commits only, no push or deployment. Actual tasks must record the exact choices. All relative evidence paths here are under `/work/coord/activity/`.
 
 ### One bounded mission and its handoff
 
-SDK mission `missions/sdk-01.md` links the ledger's sdk-owner row and AC-1/AC-3. Implement the v1 cursor and response contract pinned at A1; own only SDK paths above, preserve public compatibility agreed for v1, update the SDK's durable note and complete its installed harness review/verify. Use API fixtures for development while waiting, explicitly label them. API owns canonical docs; request changes through PM. Return a stopped-editing handoff; do not call SDK fixture success shared acceptance.
+SDK mission `missions/sdk-01.md` links the ledger's sdk-owner row and AC-1/AC-3. Implement the v1 cursor and response contract pinned at A1; own only SDK paths above, preserve public compatibility agreed for v1, update the SDK's durable note and run its repo's unit and contract tests. Use API fixtures for development while waiting, explicitly label them. API owns canonical docs; request changes through PM. Return a stopped-editing handoff; do not call SDK fixture success shared acceptance.
 
-SDK handoff `handoffs/sdk-01.md` records the exact sdk-01 identity, clean S1, adopted v1, changed client/tests/note, and links original `evidence/sdk-01/review.md` + `verify.txt` bound to S1. In this fictional state the component checks pass, but AC-1/AC-3 remain pending real integration in I-01. Its next action is wait for the integration owner. API and Web handoffs use the same template for their own scope and evidence.
+SDK handoff `handoffs/sdk-01.md` records the exact sdk-01 identity, clean S1, adopted v1, changed client/tests/note, and links original `evidence/sdk-01/tests.txt` bound to S1. It records that this repo requires no independent review. In this fictional state the component checks pass, but AC-1/AC-3 remain pending real integration in I-01. Its next action is wait for the integration owner. API and Web handoffs use the same template for their own scope and evidence.
 
 ## I-01: fixed-contract integration exercise
 
@@ -116,7 +116,7 @@ This is a **filled synthetic integration record**, not an executed test report. 
 | AC-3 | malformed cursor travels through real client and API error handling | pass | `evidence/I-01/cursor-error.txt` |
 | AC-4 | POST commits fact/outbox; actual local queue redelivery updates projection once | pass | `evidence/I-01/async.txt` |
 
-The hypothetical record also links each team's final code/doc review and verify reports; fixture tests are separate. PM could accept **only this local combination** if those original reports and observations really existed. Here they do not: runtime evidence is **not run**, so the walkthrough itself grants no product acceptance.
+The hypothetical record also links each team's final check results and the API's code/doc review reports; fixture tests are separate. PM could accept **only this local combination** if those original reports and observations really existed. Here they do not: runtime evidence is **not run**, so the walkthrough itself grants no product acceptance.
 
 ## CH-01: contract changes while teams have other work
 
@@ -128,7 +128,7 @@ In ledger `changes/CH-01`, keep I-01's outcomes and A1/S1/W1 intact as historica
 |---|---|---|
 | api-owner | proposal acknowledged at A2, v2 adopted | canonical schema/map/note reviewed at A2; return new handoff |
 | sdk-owner | queue `missions/CH-01-sdk.md`; verify old process stopped; resume from sdk-01 into sdk-02 with **same session ID**; fresh RC/model/idle readback; dispatch new mission once; then delivered; acknowledgment/handoff records adoption | decode both changed fields/semantics, run affected tests and required final-edit gates, return S2/v2 |
-| web-owner | currently busy on non-overlapping UI work; mark queued only and let safe work continue; after actual idle/no draft/background-work inspection, deliver bounded revision in the recorded conversation; record acknowledgment separately | update pagination/error UI and note, review/verify, return W2/v2 |
+| web-owner | currently busy on non-overlapping UI work; mark queued only and let safe work continue; after actual idle/no draft/background-work inspection, deliver bounded revision in the recorded conversation; record acknowledgment separately | update pagination/error UI and note, run the repo's checks, return W2/v2 |
 
 No all-team stop, guessed session, automatic injection, permission expansion or replay of initial dispatch. Per-team adopted contract remains v1 until acknowledged adoption; queued notifications do not change that field.
 
