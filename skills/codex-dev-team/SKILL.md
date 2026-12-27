@@ -5,7 +5,7 @@ description: Coordinate one or more Claude Code conversations from a Codex PM co
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Codex Dev Team
+# Codex Team Lead
 
 Codex is the product PM: it owns user scenarios, business rules, scope, priorities, constraints, dependencies and product acceptance. Claude Code owns architecture, implementation, tests and the review and verification its project requires. This skill runs in Codex; it is not a Claude Code plugin.
 

@@ -61,7 +61,7 @@ Without an applicable model rule or explicit override, the helper inherits the r
 
 When the user chooses non-RC execution, add `--no-rc-reason '<recorded user choice>'` to each launch/resume. This sends the mission in print mode and records stream JSON plus an exit marker. It is not a fallback for failed RC. `exited_ok` means the process completed normally, not that acceptance passed. Interactive processes can remain alive for RC after finishing their work.
 
-Never put secrets in missions, argv, or `--setenv`; its values are saved in `run.sh`. `--path-prepend` affects only this run. The helper refuses `bypassPermissions` and reserved environment overrides. Retain project-native authorization gates. Stop only the owned session when justified; closing a local process does not archive the remote conversation.
+Never put secrets in missions, argv, or `--setenv`; its values are saved in `run.sh`. `--path-prepend` changes only the environment of the launched process, and later resumes inherit it unless given a new list. The helper refuses `bypassPermissions` and reserved environment overrides. Retain project-native authorization gates. Stop only the owned session when justified; closing a local process does not archive the remote conversation.
 
 ## Completion and requested archive
 

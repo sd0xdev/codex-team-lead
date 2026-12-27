@@ -60,7 +60,7 @@ For a fixed usage threshold instead:
 }
 ```
 
-Use only the threshold fields for the selected strategy. Enabled rules require a strategy, snapshot path, positive freshness window, fallback model ID, and the corresponding threshold. Fractions are numbers from 0 to 1; a projected threshold may exceed 1. Set `"quota": {"enabled": false}` to stop reading usage entirely.
+Use only the threshold fields for the selected strategy. Enabled rules require a strategy, snapshot path, positive freshness window, fallback model ID, and the corresponding threshold. `used_fraction` is a number from 0 to 1. Thresholds must be greater than 0; `used_fraction_threshold` is at most 1, while `projected_fraction_threshold` may exceed 1. Set `"quota": {"enabled": false}` to stop reading usage entirely.
 
 The snapshot is a local JSON file produced manually or by an already-authorized source. Relative paths resolve against the policy file's directory. No credentials, private usage APIs, shell commands, or automatic polling are involved. Use atomic replacement when updating the file. Example observation:
 
@@ -100,7 +100,7 @@ python3 "$H" resume --from '<development-run-dir>' \
   --mission '<separate-acceptance-mission>' --stage acceptance
 ```
 
-All three runs use the original recorded Claude session ID, with the policy selecting a model afresh at each boundary. Resume still inherits effort, RC mode, permissions, socket, and allowed directories. A non-RC user choice must still be recorded with `--no-rc-reason` on every run. Do not resume a live or prepared run. For a stage change while the old process is idle, first confirm no draft/background work and close only that owned process when necessary; then use recorded-session resume and fresh readback. Never inject `/model`, restart an active writer, or silently switch models within a live conversation. Ordinary revisions that keep the current model can follow the existing safe idle dispatch procedure.
+All three runs use the original recorded Claude session ID, with the policy selecting a model afresh at each boundary. Resume still inherits effort, permission mode, socket, PATH additions and allowed directories. It does not inherit a non-RC choice: without `--no-rc-reason` on that run, it starts with RC. Do not resume a live or prepared run. For a stage change while the old process is idle, first confirm no draft/background work and close only that owned process when necessary; then use recorded-session resume and fresh readback. Never inject `/model`, restart an active writer, or silently switch models within a live conversation. Ordinary revisions that keep the current model can follow the existing safe idle dispatch procedure.
 
 `meta.json`, command output, and `status --json` expose `model_selection`: stage, source (`explicit`, `quota`, `stage`, `previous_run`), resolved policy path/digest, evaluation time, and safe quota observations/digest when available. The selected model remains `requested_model` in metadata. Dispatch still requires the actual full model ID read from the current session; policy output is not actual-model evidence. Keep these local records out of public commits.
 

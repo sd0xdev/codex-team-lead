@@ -1,10 +1,12 @@
-# Codex Dev Team
+![Codex Team Lead: a blue Codex terminal with a conductor's baton directs three orange Claude Code terminals for web, code and data](docs/assets/codex-team-lead-banner.webp)
 
-**One Codex conversation manages a development team of Claude Code conversations.**
+# Codex Team Lead
+
+**One Codex conversation leads a team of Claude Code conversations.**
 
 English | [繁體中文](README.zh-TW.md)
 
-Read the introduction: [Codex Dev Team: One Codex, Multiple Claude Sessions, One Shared Goal](https://blog.sd0x.dev/blog/codex-dev-team-en/) — the workflow, intended audience, and practical examples.
+Formerly **Codex Dev Team**. The `$codex-dev-team` skill name [still works](#keep-using-the-old-name). The [introduction on the blog](https://blog.sd0x.dev/blog/codex-dev-team-en/), published under the earlier name, covers the workflow, intended audience and practical examples.
 
 Codex handles product goals, business rules, scope, dependencies, and user-scenario acceptance. Claude Code chooses the architecture and handles implementation, tests, and the review and verification each project requires. Plain Claude Code is enough; the [sd0x-harness](https://github.com/sd0xdev/sd0x-harness) plugin is optional.
 
@@ -30,36 +32,62 @@ This is a **Codex skill**, with Python helpers for individual Claude runs. Codex
 
 Requirements: Codex with skills support, Python 3.9+, Git, tmux, and an authenticated Claude Code CLI on macOS or Linux. Choose an available model for your account. There is no hard-coded model or subscription policy.
 
-> [!NOTE]
-> This page describes the current development version. The latest release, **v0.5.0**, installed by the commands below, still requires sd0x-harness in every project. For its behavior, see the [v0.5.0 README](https://github.com/sd0xdev/codex-dev-team/blob/v0.5.0/README.md). [Unreleased changes](CHANGELOG.md) ship with the next version.
+| Version | Skill name | sd0x-harness |
+|---|---|---|
+| Current `main`, described on this page | `codex-team-lead` (recommended) or `codex-dev-team` | Optional |
+| Latest release, v0.5.0 | `codex-dev-team` only | Required in every project |
 
-In Codex, you can ask the built-in installer:
+Install one name only. Both contain the same skill, so having both offers Codex duplicate choices.
+
+### Current version
+
+In Codex, ask the built-in installer:
 
 ```text
 Use $skill-installer to install the skill at
-https://github.com/sd0xdev/codex-dev-team/tree/v0.5.0/skills/codex-dev-team
+https://github.com/sd0xdev/codex-team-lead/tree/main/skills/codex-team-lead
 ```
 
-Or install a versioned checkout yourself:
+Or install from a checkout:
 
 ```bash
-git clone --branch v0.5.0 --depth 1 https://github.com/sd0xdev/codex-dev-team.git
-cd codex-dev-team
+git clone --depth 1 https://github.com/sd0xdev/codex-team-lead.git
+cd codex-team-lead
 python3 install.py
 ```
 
-The included installer copies only `codex-dev-team` into `~/.agents/skills`. Use `--target /path/to/skills` for another Codex skills root, including a custom `$CODEX_HOME/skills`. It does not install Claude, sign you in, modify Codex settings, or install any plugin. Start a new Codex session if the skill is not yet listed.
+`install.py` copies only the skill into `~/.agents/skills`. Use `--target /path/to/skills` for another Codex skills root, including a custom `$CODEX_HOME/skills`, and `--dry-run` to preview. It does not install Claude, sign you in, modify Codex settings, or install any plugin. Start a new Codex session if the skill is not yet listed.
 
-```bash
-python3 install.py --dry-run
-python3 install.py --target /path/to/skills
+An identical installation is a no-op. A differing copy is refused unless you pass `--update`, which first backs up the entire old directory beside the skills root, under `.codex-team-lead-backups` or `.codex-dev-team-backups`, and prints its location. Other skills are untouched.
+
+### Keep using the old name
+
+If your prompts use `$codex-dev-team`, you can keep it. The old name is a complete skill with the same features and does not need the new one.
+
+- **Existing installation:** [update it](#updates-and-removal) from a current checkout. When the skills root holds only the old name, that copy is backed up and updated in place.
+- **New installation:** run `python3 install.py --name codex-dev-team`, or give `$skill-installer` this address:
+
+```text
+https://github.com/sd0xdev/codex-team-lead/tree/main/skills/codex-dev-team
 ```
 
-An identical installation is a no-op. A differing copy is refused unless you pass `--update`; updates back up the entire old directory beside the skills root under `.codex-dev-team-backups` and print its location. Other skills are untouched. Avoid installing duplicates into multiple roots.
+To switch names, install the new one with `python3 install.py --name codex-team-lead`, adding `--target` if the old one is in another root. Then move the old `codex-dev-team` directory out of the skills root and keep it until you have copied over any changes you made to it. Run records and Claude conversations are stored elsewhere and continue to work under either name.
+
+### Latest release, v0.5.0
+
+This release has only the old name and requires sd0x-harness in every project. Follow the [v0.5.0 README](https://github.com/sd0xdev/codex-team-lead/blob/v0.5.0/README.md).
+
+```bash
+git clone --branch v0.5.0 --depth 1 https://github.com/sd0xdev/codex-team-lead.git codex-dev-team-v0.5.0
+cd codex-dev-team-v0.5.0
+python3 install.py
+```
+
+For `$skill-installer`, use `https://github.com/sd0xdev/codex-team-lead/tree/v0.5.0/skills/codex-dev-team`.
 
 ## Project checks and optional sd0x-harness
 
-**You do not need a Claude Code plugin.** Claude reads each project's instructions and runs the tests, review and verification it already requires. The handoff lists each check as passed, failed, not run or nonexistent, with its output. A missing or skipped check is never reported as a pass; where a project has none, Claude verifies the change another workable way and says so. See [project checks](skills/codex-dev-team/references/project-checks.md).
+**You do not need a Claude Code plugin.** Claude reads each project's instructions and runs the tests, review and verification it already requires. The handoff lists each check as passed, failed, not run or nonexistent, with its output. A missing or skipped check is never reported as a pass; where a project has none, Claude verifies the change another workable way and says so. See [project checks](skills/codex-team-lead/references/project-checks.md).
 
 [sd0x-harness](https://github.com/sd0xdev/sd0x-harness) adds a stricter workflow if you want one: required independent review and verification after every final edit, with reminders when a step is still open. You can choose it for any repo, and repos that already require it keep doing so. Codex may suggest it once for unusually complex work, such as a breaking change across services with a data migration. It explains the reason and cost, and carries on without it unless you agree. Nothing is installed without your consent.
 
@@ -70,14 +98,14 @@ claude plugin marketplace add sd0xdev/sd0x-harness --scope project
 claude plugin install sd0x-dev-flow@sd0xdev-marketplace --scope project
 ```
 
-Start a new Claude Code process, run the full `/project-setup` inside Claude, then restart and verify that its rules, hooks and runners are effective. Codex can coordinate this as a setup-only task. In a repo that uses the harness, product work waits until it is ready; a gap is reported as `setup blocked`. See the [harness procedure](skills/codex-dev-team/references/harness.md) and the [validation record](docs/optional-harness-validation.md) for both paths.
+Start a new Claude Code process, run the full `/project-setup` inside Claude, then restart and verify that its rules, hooks and runners are effective. Codex can coordinate this as a setup-only task. In a repo that uses the harness, product work waits until it is ready; a gap is reported as `setup blocked`. See the [harness procedure](skills/codex-team-lead/references/harness.md) and the [validation record](docs/optional-harness-validation.md) for both paths.
 
 ## Use it
 
 In a Codex conversation with access to your project:
 
 ```text
-Use $codex-dev-team to implement pagination in this API.
+Use $codex-team-lead to implement pagination in this API.
 Agree the acceptance criteria and delegate implementation to Claude Code.
 Use my selected model and permission mode. Run this repo's required checks
 and review the final handoff and evidence. Do not push or deploy.
@@ -87,9 +115,9 @@ Codex records a mission, verifies prerequisites, and starts an owned tmux/Remote
 
 ## Optional automatic model selection
 
-Introduced in v0.3.0 and included in **v0.5.0**, selected above.
+Introduced in v0.3.0.
 
-Configure once with the [minimal JSON template](skills/codex-dev-team/assets/model-policy.example.json), replacing the placeholder IDs with models available to you. Keep it outside the skill and product repos, then set:
+Configure once with the [minimal JSON template](skills/codex-team-lead/assets/model-policy.example.json), replacing the placeholder IDs with models available to you. Keep it outside the skill and product repos, then set:
 
 ```bash
 export CODEX_DEV_TEAM_MODEL_POLICY='/absolute/private/path/model-policy.json'
@@ -99,21 +127,21 @@ Tell Codex to use that policy. The PM classifies each mission and supplies `--st
 
 The order is this run's explicit `--model` > an enabled matching quota rule > the stage model. With no applicable configuration, launch still requires `--model` and resume retains the previous choice. Model IDs, quota strategy, freshness, thresholds, and the pressure model are user-controlled. Missing/stale usage falls back to the stage; a fresh exhausted shared quota blocks a new run because changing models cannot restore it. Quota handling is disabled in the minimal example. No credentials or private usage API are needed.
 
-An optional personal example uses Fable 5.2 for research/design/acceptance and Opus 5.5 for development/test-writing, with Opus 5.5 under predicted quota pressure. These are illustrative display names, not bundled defaults or guaranteed CLI IDs. See the [configuration guide](skills/codex-dev-team/references/model-selection.md) for both quota strategies, snapshot format, and the seven-day example where 60% usage at day 2 versus day 6 leads to different decisions.
+An optional personal example uses Fable 5.2 for research/design/acceptance and Opus 5.5 for development/test-writing, with Opus 5.5 under predicted quota pressure. These are illustrative display names, not bundled defaults or guaranteed CLI IDs. See the [configuration guide](skills/codex-team-lead/references/model-selection.md) for both quota strategies, snapshot format, and the seven-day example where 60% usage at day 2 versus day 6 leads to different decisions.
 
 The guide also demonstrates the same recorded session progressing through **research → development with tests → a separate acceptance phase**, with inherited effort, RC and permission settings and fresh actual-model readback. A same-session acceptance phase does not replace an independent reviewer where the project requires one. Changes happen only after the previous process exits; no background model switching or automatic cross-session injection is introduced.
 
 ## Product PM, team ownership and design
 
-Codex defines what users should observe and the boundaries that must hold. Claude owns technical decisions and the project's checks. When a product scenario fails, the PM returns expected versus observed behavior to the original Claude conversation; it does not take over implementation or prescribe extra review rounds. Required repository gates remain applicable. See [product acceptance](skills/codex-dev-team/references/product-acceptance.md).
+Codex defines what users should observe and the boundaries that must hold. Claude owns technical decisions and the project's checks. When a product scenario fails, the PM returns expected versus observed behavior to the original Claude conversation; it does not take over implementation or prescribe extra review rounds. Required repository gates remain applicable. See [product acceptance](skills/codex-team-lead/references/product-acceptance.md).
 
 Small tasks and revisions stay with the original Claude dev; independently deliverable work gets its own resumable conversation. The lead PM can manage several devs directly or, where the host supports it, assign sub-PMs that each manage one or more devs. The shared ledger has one row per dev, with one responsible PM for dispatch and waiting. A PM can hand over while Claude keeps running; changing the Claude dev requires stopped writes and a verified baseline.
 
 Claude investigates technical blockers first. The PM supplies missing information and steps in only when that fails and it has a workable, authorized method, then returns the work to the original dev.
 
-For visual work, Claude designs and implements by default. You can choose Codex for either role separately, with an explicit handover and one implementer at a time. A design-only request does not authorize development or deployment. Optional asset sets use immutable revisions, engineering receipts and runtime acceptance, with no private asset-plugin dependency. Read [design and asset handoff](skills/codex-dev-team/references/visual-design.md) and the [Claude skill selection guide](skills/codex-dev-team/references/claude-skill-guide.md).
+For visual work, Claude designs and implements by default. You can choose Codex for either role separately, with an explicit handover and one implementer at a time. A design-only request does not authorize development or deployment. Optional asset sets use immutable revisions, engineering receipts and runtime acceptance, with no private asset-plugin dependency. Read [design and asset handoff](skills/codex-team-lead/references/visual-design.md) and the [Claude skill selection guide](skills/codex-team-lead/references/claude-skill-guide.md).
 
-Completed idle RC conversations stay available by default. Archive happens only when requested, and requires a verified remote outcome; local exit alone is insufficient. See [archive guidance](skills/codex-dev-team/references/remote-archive.md).
+Completed idle RC conversations stay available by default. Archive happens only when requested, and requires a verified remote outcome; local exit alone is insufficient. See [archive guidance](skills/codex-team-lead/references/remote-archive.md).
 
 ## Check and continue sessions
 
@@ -125,15 +153,15 @@ python3 '<skill-dir>/scripts/claude_probe.py' --session '<uuid-A>' --session '<u
 
 It separates unknown, not found, awaiting approval, needs attention, possible draft, busy, idle and done. Draft checks also need the recorded terminal pane, taken from a run directory or given explicitly. A reading tells Codex what to inspect next; it is not acceptance.
 
-Choose a durable directory for work you may resume. Codex identifies a conversation by its session ID, owner, checkout and current entry point. A display name is only a label, so a different name alone never causes a restart or resend. After reopening, Codex checks the host and processes, Git state, last dispatch and actual writes before continuing. If something is missing it investigates instead of resending. See [session continuity](skills/codex-dev-team/references/session-continuity.md), including how to continue a session started natively without widening its recorded limits.
+Choose a durable directory for work you may resume. Codex identifies a conversation by its session ID, owner, checkout and current entry point. A display name is only a label, so a different name alone never causes a restart or resend. After reopening, Codex checks the host and processes, Git state, last dispatch and actual writes before continuing. If something is missing it investigates instead of resending. See [session continuity](skills/codex-team-lead/references/session-continuity.md), including how to continue a session started natively without widening its recorded limits.
 
 ## Coordination records
 
-For teams sharing data, contracts, or service dependencies, the PM keeps one external [team ledger](skills/codex-dev-team/assets/templates/team-ledger.md), while canonical architecture/contracts and durable product handover notes stay in their repos. Reuse existing records rather than duplicate them. Track data ownership and actual write/query/event paths, each team's adopted contract and revision, and a named owner's [integration record](skills/codex-dev-team/assets/templates/integration-record.md) for the exact tested combination.
+For teams sharing data, contracts, or service dependencies, the PM keeps one external [team ledger](skills/codex-team-lead/assets/templates/team-ledger.md), while canonical architecture/contracts and durable product handover notes stay in their repos. Reuse existing records rather than duplicate them. Track data ownership and actual write/query/event paths, each team's adopted contract and revision, and a named owner's [integration record](skills/codex-team-lead/assets/templates/integration-record.md) for the exact tested combination.
 
 When PMs share a checkout, identify the physical worktree and active writers before assigning edits. Queue overlapping writes until the outgoing owner releases the scope and the incoming owner confirms the current workspace state.
 
-Contract changes invalidate only affected evidence for the new target, preserving historical results; updates are delivered at the existing safe session boundaries. Recovery reconciles the ledger with original session metadata and evidence before any dispatch. Small single-repo changes still use only the ordinary mission/handoff. See the [coordination procedure](skills/codex-dev-team/references/team-coordination.md), [complete synthetic example](skills/codex-dev-team/references/team-example.md), and [document walkthrough results](docs/coordination-validation.md). The delegation and session rules have their own [walkthrough](docs/delegation-validation.md). These coordination resources were introduced in v0.2.0 and are included in v0.5.0, selected above.
+Contract changes invalidate only affected evidence for the new target, preserving historical results; updates are delivered at the existing safe session boundaries. Recovery reconciles the ledger with original session metadata and evidence before any dispatch. Small single-repo changes still use only the ordinary mission/handoff. See the [coordination procedure](skills/codex-team-lead/references/team-coordination.md), [complete synthetic example](skills/codex-team-lead/references/team-example.md), and [document walkthrough results](docs/coordination-validation.md). The delegation and session rules have their own [walkthrough](docs/delegation-validation.md). These coordination resources were introduced in v0.2.0.
 
 ## Scenarios and examples
 
@@ -150,7 +178,7 @@ One Codex PM defines compatibility, ordering, and boundary cases. One Claude con
 **Task:** introduce a searchable activity page backed by a new API and a shared client SDK.
 
 ```text
-Use $codex-dev-team to coordinate these related repositories:
+Use $codex-team-lead to coordinate these related repositories:
 - /workspace/activity-api: endpoints, pagination, and API tests
 - /workspace/client-sdk: typed client and contract tests
 - /workspace/web-app: activity page, loading/error/empty states
@@ -194,15 +222,26 @@ The runner verifies the chosen permission mode against the installed CLI on laun
 
 ## Updates and removal
 
-Public releases are curated by the maintainer; there is no automatic synchronization or fixed lag. To switch this versioned checkout to a newer published release:
+Public releases are curated by the maintainer; there is no automatic synchronization or fixed lag. [Unreleased changes](CHANGELOG.md) are on `main`. To update from an existing checkout:
 
 ```bash
-git fetch origin tag vX.Y.Z
-git switch --detach vX.Y.Z
-python3 install.py --update
+git fetch --depth 1 origin main
+git switch --detach FETCH_HEAD
 ```
 
-Replace `vX.Y.Z` with an actual release. Inspect the printed backup path before removing it. To uninstall, remove only the `codex-dev-team` directory from the skills root you selected; this does not remove plugins or runtime artifacts from your projects.
+Then use the command for the way you first installed the skill. `$skill-installer` uses a different skills root and does not replace an existing skill itself.
+
+```bash
+# Installed with install.py in its default root
+python3 install.py --update
+
+# Installed with $skill-installer in its default root
+python3 install.py --target "${CODEX_HOME:-$HOME/.codex}/skills" --update
+```
+
+If you originally chose a custom skills root, pass that same path: `python3 install.py --target /path/to/skills --update`.
+
+For a published release instead, fetch `tag vX.Y.Z` and switch to `vX.Y.Z`. Inspect the printed backup path before removing it. To uninstall, remove only the `codex-team-lead` or `codex-dev-team` directory from the skills root you selected; this does not remove plugins or runtime artifacts from your projects.
 
 ## Limits and validation
 
@@ -211,11 +250,11 @@ The helpers are tested offline with synthetic Claude/tmux fixtures. Terminal-sta
 Run the tests without contacting a model:
 
 ```bash
-python3 -m unittest discover -s skills/codex-dev-team/scripts -p 'test_*.py'
+python3 -m unittest discover -s skills/codex-team-lead/scripts -p 'test_*.py'
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-See [release procedure](docs/RELEASING.md) and [changelog](CHANGELOG.md). Runtime artifacts can contain project data and should stay outside this repo.
+Edit only `skills/codex-team-lead`; `python3 tools/sync_legacy_skill.py` generates the old-name copy, and CI checks that they match. See the [rename and installation checks](docs/rename-validation.md), [release procedure](docs/RELEASING.md) and [changelog](CHANGELOG.md). Runtime artifacts can contain project data and should stay outside this repo.
 
 ## License
 
