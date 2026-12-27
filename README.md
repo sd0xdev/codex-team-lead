@@ -4,7 +4,11 @@
 
 **One Codex conversation leads a team of Claude Code conversations.**
 
-English | [繁體中文](README.zh-TW.md)
+English | [繁體中文](README.zh-TW.md) · [Install](#install)
+
+**30-second concept film** · An event sells out. Codex coordinates work on the signup page, waitlist API, and notification emails. You decide how long to hold a spot.
+
+https://github.com/user-attachments/assets/033644f1-ba42-4b2b-9162-3b6d5afb805c
 
 Formerly **Codex Dev Team**. The `$codex-dev-team` skill name [still works](#keep-using-the-old-name). The [blog introduction](https://blog.sd0x.dev/blog/codex-dev-team-en/) covers the workflow, intended audience and practical examples.
 
