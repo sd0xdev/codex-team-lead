@@ -6,7 +6,9 @@
 
 [English](README.md) | 繁體中文 · [安裝](#安裝)
 
-活動額滿了，想加個候補功能。Codex 協調報名頁、候補 API 和通知信的開發。名額該保留多久，由你決定。
+**30 秒概念短片** · 活動額滿了，想加個候補功能。Codex 協調報名頁、候補 API 和通知信的開發。名額該保留多久，由你決定。
+
+https://github.com/user-attachments/assets/fa8c058b-d1dc-49b1-af7e-13a6f1e36838
 
 原名 **Codex Dev Team**，`$codex-dev-team` 這個 skill 名稱[仍可使用](#繼續使用舊名稱)。[部落格介紹](https://blog.sd0x.dev/blog/codex-dev-team/)說明工作方式、適用對象與實際使用場景。
 
