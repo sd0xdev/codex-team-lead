@@ -6,7 +6,7 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-Formerly **Codex Dev Team**. The `$codex-dev-team` skill name [still works](#keep-using-the-old-name). The [introduction on the blog](https://blog.sd0x.dev/blog/codex-dev-team-en/), published under the earlier name, covers the workflow, intended audience and practical examples.
+Formerly **Codex Dev Team**. The `$codex-dev-team` skill name [still works](#keep-using-the-old-name). The [blog introduction](https://blog.sd0x.dev/blog/codex-dev-team-en/) covers the workflow, intended audience and practical examples.
 
 Codex handles product goals, business rules, scope, dependencies, and user-scenario acceptance. Claude Code chooses the architecture and handles implementation, tests, and the review and verification each project requires. Plain Claude Code is enough; the [sd0x-harness](https://github.com/sd0xdev/sd0x-harness) plugin is optional.
 
@@ -32,26 +32,19 @@ This is a **Codex skill**, with Python helpers for individual Claude runs. Codex
 
 Requirements: Codex with skills support, Python 3.9+, Git, tmux, and an authenticated Claude Code CLI on macOS or Linux. Choose an available model for your account. There is no hard-coded model or subscription policy.
 
-| Version | Skill name | sd0x-harness |
-|---|---|---|
-| Current `main`, described on this page | `codex-team-lead` (recommended) or `codex-dev-team` | Optional |
-| Latest release, v0.5.0 | `codex-dev-team` only | Required in every project |
-
-Install one name only. Both contain the same skill, so having both offers Codex duplicate choices.
-
-### Current version
+Install one skill name: `codex-team-lead`, or `codex-dev-team` if you want to [keep the old name](#keep-using-the-old-name). Both contain the same skill, so having both offers Codex duplicate choices. Neither needs a Claude Code plugin.
 
 In Codex, ask the built-in installer:
 
 ```text
 Use $skill-installer to install the skill at
-https://github.com/sd0xdev/codex-team-lead/tree/main/skills/codex-team-lead
+https://github.com/sd0xdev/codex-team-lead/tree/v0.6.0/skills/codex-team-lead
 ```
 
-Or install from a checkout:
+Or install a versioned checkout yourself:
 
 ```bash
-git clone --depth 1 https://github.com/sd0xdev/codex-team-lead.git
+git clone --branch v0.6.0 --depth 1 https://github.com/sd0xdev/codex-team-lead.git
 cd codex-team-lead
 python3 install.py
 ```
@@ -64,26 +57,18 @@ An identical installation is a no-op. A differing copy is refused unless you pas
 
 If your prompts use `$codex-dev-team`, you can keep it. The old name is a complete skill with the same features and does not need the new one.
 
-- **Existing installation:** [update it](#updates-and-removal) from a current checkout. When the skills root holds only the old name, that copy is backed up and updated in place.
-- **New installation:** run `python3 install.py --name codex-dev-team`, or give `$skill-installer` this address:
+- **Existing installation:** [update it](#updates-and-removal) from a v0.6.0 checkout. When the skills root holds only the old name, that copy is backed up and updated in place. Files you added or edited inside the skill are kept only in the backup, so copy them back if you still need them.
+- **New installation:** from the checkout above, run `python3 install.py --name codex-dev-team`, or give `$skill-installer` this address:
 
 ```text
-https://github.com/sd0xdev/codex-team-lead/tree/main/skills/codex-dev-team
+https://github.com/sd0xdev/codex-team-lead/tree/v0.6.0/skills/codex-dev-team
 ```
 
 To switch names, install the new one with `python3 install.py --name codex-team-lead`, adding `--target` if the old one is in another root. Then move the old `codex-dev-team` directory out of the skills root and keep it until you have copied over any changes you made to it. Run records and Claude conversations are stored elsewhere and continue to work under either name.
 
-### Latest release, v0.5.0
+### Earlier releases
 
-This release has only the old name and requires sd0x-harness in every project. Follow the [v0.5.0 README](https://github.com/sd0xdev/codex-team-lead/blob/v0.5.0/README.md).
-
-```bash
-git clone --branch v0.5.0 --depth 1 https://github.com/sd0xdev/codex-team-lead.git codex-dev-team-v0.5.0
-cd codex-dev-team-v0.5.0
-python3 install.py
-```
-
-For `$skill-installer`, use `https://github.com/sd0xdev/codex-team-lead/tree/v0.5.0/skills/codex-dev-team`.
+v0.5.0 and earlier have only the old name and require sd0x-harness in every project. To stay on one, follow the README of that tag, such as [v0.5.0](https://github.com/sd0xdev/codex-team-lead/blob/v0.5.0/README.md). After updating, projects that already use the harness keep using it.
 
 ## Project checks and optional sd0x-harness
 
@@ -222,11 +207,11 @@ The runner verifies the chosen permission mode against the installed CLI on laun
 
 ## Updates and removal
 
-Public releases are curated by the maintainer; there is no automatic synchronization or fixed lag. [Unreleased changes](CHANGELOG.md) are on `main`. To update from an existing checkout:
+Public releases are curated by the maintainer; there is no automatic synchronization or fixed lag. See the [changelog](CHANGELOG.md) for what changed. To switch an existing checkout to v0.6.0:
 
 ```bash
-git fetch --depth 1 origin main
-git switch --detach FETCH_HEAD
+git fetch --depth 1 origin tag v0.6.0
+git switch --detach v0.6.0
 ```
 
 Then use the command for the way you first installed the skill. `$skill-installer` uses a different skills root and does not replace an existing skill itself.
@@ -241,7 +226,7 @@ python3 install.py --target "${CODEX_HOME:-$HOME/.codex}/skills" --update
 
 If you originally chose a custom skills root, pass that same path: `python3 install.py --target /path/to/skills --update`.
 
-For a published release instead, fetch `tag vX.Y.Z` and switch to `vX.Y.Z`. Inspect the printed backup path before removing it. To uninstall, remove only the `codex-team-lead` or `codex-dev-team` directory from the skills root you selected; this does not remove plugins or runtime artifacts from your projects.
+A checkout of the earlier `codex-dev-team` repository works too; GitHub redirects its address. Start a new Codex session after updating. Inspect the printed backup path before removing it. To uninstall, remove only the `codex-team-lead` or `codex-dev-team` directory from the skills root you selected; this does not remove plugins or runtime artifacts from your projects.
 
 ## Limits and validation
 

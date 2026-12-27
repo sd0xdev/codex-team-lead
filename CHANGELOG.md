@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 — 2026-12-27
 
 - Rename the project to **Codex Team Lead**, in the repository `sd0xdev/codex-team-lead`. The recommended skill name is now `codex-team-lead`.
 - Keep `codex-dev-team` as a complete skill that installs and works on its own. It is generated from the new one, and CI rejects any difference beyond the name.

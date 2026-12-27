@@ -1,6 +1,6 @@
 # Optional harness and default checks validation
 
-Date: 2026-12-27. Status: unreleased, based on v0.5.0 (`54d3f30`). Scope: using the skill without sd0x-harness, choosing or requiring it per repo, and confirming a conversation before acting on it.
+Date: 2026-12-27. Release target: v0.6.0, based on v0.5.0 (`54d3f30`). Scope: using the skill without sd0x-harness, choosing or requiring it per repo, and confirming a conversation before acting on it.
 
 ## Scenario walkthrough
 

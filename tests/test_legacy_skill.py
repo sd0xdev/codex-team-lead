@@ -103,5 +103,18 @@ class StandaloneTests(unittest.TestCase):
                     self.assertEqual(run.returncode, 0, run.stderr)
 
 
+class ReleaseTests(unittest.TestCase):
+    def test_readme_commands_install_this_version(self):
+        tag = 'v' + (ROOT / 'VERSION').read_text().strip()
+        address = 'https://github.com/sd0xdev/codex-team-lead/tree/([^/]+)/skills/([^/\\s`]+)'
+        for page in ('README.md', 'README.zh-TW.md'):
+            with self.subTest(page):
+                text = (ROOT / page).read_text(encoding='utf-8')
+                blocks = '\n'.join(re.findall(r'^```(?:text|bash)\n(.*?)^```', text, re.M | re.S))
+                self.assertEqual(re.findall(address, blocks), [(tag, name) for name in NAMES])
+                versions = re.findall(r'(?:--branch|origin tag|switch --detach) (\S+)', blocks)
+                self.assertEqual(versions, [tag] * 3)
+
+
 if __name__ == '__main__':
     unittest.main()

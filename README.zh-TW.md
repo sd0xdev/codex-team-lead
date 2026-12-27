@@ -6,7 +6,7 @@
 
 [English](README.md) | 繁體中文
 
-原名 **Codex Dev Team**，`$codex-dev-team` 這個 skill 名稱[仍可使用](#繼續使用舊名稱)。[部落格介紹](https://blog.sd0x.dev/blog/codex-dev-team/)以原名發表，說明工作方式、適用對象與實際使用場景。
+原名 **Codex Dev Team**，`$codex-dev-team` 這個 skill 名稱[仍可使用](#繼續使用舊名稱)。[部落格介紹](https://blog.sd0x.dev/blog/codex-dev-team/)說明工作方式、適用對象與實際使用場景。
 
 Codex 負責產品目標、業務規則、範圍、依賴協調與使用情境驗收；Claude Code 自主選擇架構並負責實作、測試，以及各專案要求的 review 與驗證。一般的 Claude Code 就能使用，[sd0x-harness](https://github.com/sd0xdev/sd0x-harness) plugin 為選用。
 
@@ -32,26 +32,19 @@ flowchart TD
 
 需要支援 skills 的 Codex、Python 3.9+、Git、tmux、已登入的 Claude Code，以及 macOS 或 Linux。模型由使用者選擇，不綁定特定模型或訂閱方案。
 
-| 版本 | Skill 名稱 | sd0x-harness |
-|---|---|---|
-| 目前的 `main`，即本頁說明的版本 | `codex-team-lead`（建議）或 `codex-dev-team` | 選用 |
-| 最新正式版 v0.5.0 | 只有 `codex-dev-team` | 每個專案都必須安裝 |
-
-只要安裝其中一個名稱。兩者內容相同，同時安裝會讓 Codex 看到重複的選項。
-
-### 目前版本
+只要安裝一個名稱：`codex-team-lead`；想[繼續使用舊名稱](#繼續使用舊名稱)則選 `codex-dev-team`。兩者內容相同，同時安裝會讓 Codex 看到重複的選項。兩者都不需要 Claude Code plugin。
 
 在 Codex 輸入：
 
 ```text
 用 $skill-installer 安裝這個 skill：
-https://github.com/sd0xdev/codex-team-lead/tree/main/skills/codex-team-lead
+https://github.com/sd0xdev/codex-team-lead/tree/v0.6.0/skills/codex-team-lead
 ```
 
-或從 checkout 安裝：
+或自行安裝指定版本：
 
 ```bash
-git clone --depth 1 https://github.com/sd0xdev/codex-team-lead.git
+git clone --branch v0.6.0 --depth 1 https://github.com/sd0xdev/codex-team-lead.git
 cd codex-team-lead
 python3 install.py
 ```
@@ -64,26 +57,18 @@ python3 install.py
 
 如果你習慣用 `$codex-dev-team`，可以繼續使用。舊名稱是功能相同的完整 skill，不需要另外安裝新名稱。
 
-- **已經安裝：**從目前版本的 checkout [更新](#更新與移除)。Skills root 裡只有舊名稱時，會先備份再就地更新。
-- **全新安裝：**執行 `python3 install.py --name codex-dev-team`，或把這個網址交給 `$skill-installer`：
+- **已經安裝：**從 v0.6.0 的 checkout [更新](#更新與移除)。Skills root 裡只有舊名稱時，會先備份再就地更新。你在 skill 目錄中新增或修改過的檔案只會留在備份裡，仍需要時請自行搬回。
+- **全新安裝：**在上述 checkout 執行 `python3 install.py --name codex-dev-team`，或把這個網址交給 `$skill-installer`：
 
 ```text
-https://github.com/sd0xdev/codex-team-lead/tree/main/skills/codex-dev-team
+https://github.com/sd0xdev/codex-team-lead/tree/v0.6.0/skills/codex-dev-team
 ```
 
 想改用新名稱時，執行 `python3 install.py --name codex-team-lead`；舊的若裝在其他 skills root，請加上 `--target`。接著把舊的 `codex-dev-team` 目錄移出 skills root 保留，等你把自己改過的內容搬過去後再刪除。執行紀錄與 Claude 對話存放在別處，用哪個名稱都能接續。
 
-### 最新正式版 v0.5.0
+### 較早的版本
 
-這一版只有舊名稱，而且每個專案都必須安裝 sd0x-harness。請依 [v0.5.0 README](https://github.com/sd0xdev/codex-team-lead/blob/v0.5.0/README.zh-TW.md) 操作。
-
-```bash
-git clone --branch v0.5.0 --depth 1 https://github.com/sd0xdev/codex-team-lead.git codex-dev-team-v0.5.0
-cd codex-dev-team-v0.5.0
-python3 install.py
-```
-
-使用 `$skill-installer` 時，網址為 `https://github.com/sd0xdev/codex-team-lead/tree/v0.5.0/skills/codex-dev-team`。
+v0.5.0 及更早版本只有舊名稱，而且每個專案都必須安裝 sd0x-harness。若要留在舊版，請依該 tag 的 README 操作，例如 [v0.5.0](https://github.com/sd0xdev/codex-team-lead/blob/v0.5.0/README.zh-TW.md)。更新後，已經使用 harness 的專案會繼續使用。
 
 ## 專案檢查與選用的 sd0x-harness
 
@@ -223,11 +208,11 @@ Runner 拒絕 bypass permissions、不重用 run 目錄，並防止初始任務�
 
 ## 更新與移除
 
-公開版由維護者自行安排發布時間，不自動同步其他 repo，也沒有固定落後版本數。[未發布的變更](CHANGELOG.md)在 `main`。從既有 checkout 更新：
+公開版由維護者自行安排發布時間，不自動同步其他 repo，也沒有固定落後版本數。變更內容見[版本紀錄](CHANGELOG.md)。將既有 checkout 切換到 v0.6.0：
 
 ```bash
-git fetch --depth 1 origin main
-git switch --detach FETCH_HEAD
+git fetch --depth 1 origin tag v0.6.0
+git switch --detach v0.6.0
 ```
 
 再依當初的安裝方式選擇指令。`$skill-installer` 使用不同的 skills root，而且本身不會取代已安裝的 skill。
@@ -242,7 +227,7 @@ python3 install.py --target "${CODEX_HOME:-$HOME/.codex}/skills" --update
 
 如果當初指定了自訂的 skills root，請使用同一個路徑：`python3 install.py --target /path/to/skills --update`。
 
-若要改用已發布的版本，請 fetch `tag vX.Y.Z` 並切換到 `vX.Y.Z`。確認安裝器印出的備份位置後，再決定是否刪除備份。移除時只刪所選 skills root 下的 `codex-team-lead` 或 `codex-dev-team`；專案中的 plugin 與執行紀錄不會跟著被刪除。
+先前 `codex-dev-team` repo 的 checkout 也適用，GitHub 會轉址。更新後請開新的 Codex session。確認安裝器印出的備份位置後，再決定是否刪除備份。移除時只刪所選 skills root 下的 `codex-team-lead` 或 `codex-dev-team`；專案中的 plugin 與執行紀錄不會跟著被刪除。
 
 ## 驗證與限制
 
