@@ -1,30 +1,50 @@
 name: Offline validation
 on:
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  test:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # Python 3.9 is unavailable on Ubuntu 26.04 and macOS arm64.
-          - os: ubuntu-24.04
-            python: '3.9'
-          - os: macos-15-intel
-            python: '3.9'
-          - os: ubuntu-latest
-            python: '3.12'
-          - os: macos-latest
-            python: '3.12'
-    runs-on: ${{ matrix.os }}
-    steps:
+  linux:
+    name: test (ubuntu-latest, 3.12)
+    runs-on: ubuntu-latest
+    env:
+      PYTHON_VERSION: '3.12'
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+    steps: &validation
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.job == 'linux' && 2 || 1 }}
+      - name: Check for changes confined to repository documentation
+        id: scope
+        if: >-
+          github.job == 'linux' && (github.event_name == 'pull_request' ||
+          (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Only skip macOS for a complete, nonempty diff. Check both sides of
+          # renames and keep all installable skill files in the full matrix.
+          [[ -n "$BASE" && "$BASE" == "$(git rev-parse --verify -q HEAD^1)" ]] || exit 0
+          changes="$RUNNER_TEMP/changed-paths"
+          git diff --name-only --no-renames -z HEAD^1 HEAD -- > "$changes" || exit 0
+          [[ -s "$changes" ]] || exit 0
+          while IFS= read -r -d '' path; do
+            [[ "$path" =~ ^(README(\.zh-TW)?|CHANGELOG|docs/[^/]+)\.md$ ]] || exit 0
+          done < "$changes"
+          echo 'docs_only=true' >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: ${{ env.PYTHON_VERSION }}
       - run: python tools/sync_legacy_skill.py --check
       - run: python -m unittest discover -s skills/codex-team-lead/scripts -p 'test_*.py'
       - run: python -m unittest discover -s tests -p 'test_*.py'
@@ -35,3 +55,28 @@ jobs:
       - run: python install.py --target "$RUNNER_TEMP/legacy/skills"
       # The old name must work on its own, away from this checkout.
       - run: python -m unittest discover -s "$RUNNER_TEMP/legacy/skills/codex-dev-team/scripts" -p 'test_*.py'
+
+  linux_minimum:
+    name: test (ubuntu-24.04, 3.9)
+    runs-on: ubuntu-24.04
+    env:
+      PYTHON_VERSION: '3.9'
+    steps: *validation
+
+  macos:
+    name: test (${{ matrix.os }}, ${{ matrix.python }})
+    needs: linux
+    if: ${{ !cancelled() && needs.linux.outputs.docs_only != 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Python 3.9 is unavailable on Ubuntu 26.04 and macOS arm64.
+          - os: macos-15-intel
+            python: '3.9'
+          - os: macos-latest
+            python: '3.12'
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHON_VERSION: ${{ matrix.python }}
+    steps: *validation
