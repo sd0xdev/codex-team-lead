@@ -10,3 +10,9 @@ Public releases are curated snapshots. There is no automatic synchronization wit
 6. From a clean clone of the tag, install each skill name into its own temporary root and compare file contents and executable bits with its directory under `skills`. Install both paths with Codex's `$skill-installer` as well. Read back the GitHub repository visibility, release tag/target, and CI result.
 
 Offline tests use synthetic CLI/tmux fixtures. They do not prove a paid Claude task, live RC access, project gates, or real multi-project integration ran. Record any live compatibility checks separately, with versions and scope.
+
+## Offline validation in GitHub Actions
+
+[Offline validation](../.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and all tags. A new run supersedes only an older run for the same PR. For a branch without a PR, use **Actions → Offline validation → Run workflow** and select the branch.
+
+Both Linux jobs always run the full suite, including README version checks and the independent installation under the old name. A PR or `main` push can skip both macOS jobs only when the complete diff contains just `README.md`, `README.zh-TW.md`, `CHANGELOG.md`, or Markdown files directly under `docs/`. Changes inside either skill, changes to `VERSION`, and empty or uncertain diffs keep both macOS jobs. Tags and manual runs always use all four platform and Python combinations.
